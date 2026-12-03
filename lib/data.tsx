@@ -1,5 +1,4 @@
-// TODO: undo later — re-enable CV dock icon
-// import { ResumeButton } from "@/components/ui/resume-button";
+import { ResumeButton } from "@/components/ui/resume-button";
 import { ThemeToggleButton } from "@/components/ui/ThemeToggleButton";
 import {
   IconBrandGithub,
@@ -38,10 +37,10 @@ export const NavbarLinks = [
     ),
     href: GITHUB_URL,
   },
-  // {
-  //   title: "CV",
-  //   icon: <ResumeButton />,
-  // },
+  {
+    title: "CV",
+    icon: <ResumeButton />,
+  },
   {
     title: "Change Theme",
     icon: <ThemeToggleButton />,
