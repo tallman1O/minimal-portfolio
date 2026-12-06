@@ -37,10 +37,10 @@ export const NavbarLinks = [
     ),
     href: GITHUB_URL,
   },
-  {
-    title: "CV",
-    icon: <ResumeButton />,
-  },
+  //{
+    //title: "CV",
+    //icon: <ResumeButton />,
+  //},
   {
     title: "Change Theme",
     icon: <ThemeToggleButton />,
