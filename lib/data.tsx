@@ -1,4 +1,4 @@
-import { ResumeButton } from "@/components/ui/resume-button";
+// import { ResumeButton } from "@/components/ui/resume-button";
 import { ThemeToggleButton } from "@/components/ui/ThemeToggleButton";
 import {
   IconBrandGithub,
