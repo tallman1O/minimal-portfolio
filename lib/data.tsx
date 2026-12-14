@@ -44,6 +44,6 @@ export const NavbarLinks = [
   {
     title: "Change Theme",
     icon: <ThemeToggleButton />,
-    className: "md:hidden",
+    className: "[@media(min-width:1216px)_and_(min-height:843px)]:hidden",
   },
 ];
