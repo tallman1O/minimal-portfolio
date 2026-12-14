@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { AppleHelloEnglishEffect } from "@/components/ui/apple-hello-effect";
 import { FloatingDock } from "@/components/ui/common/floating-dock";
+import { ThemePullCord } from "@/components/ui/theme-pull-cord";
 import { NavbarLinks } from "@/lib/data";
 import { ContentReadyProvider } from "@/providers/content-ready";
 import Home from "./(app)/(root)/page";
@@ -62,9 +63,12 @@ const Page = () => {
         </AnimatePresence>
 
         {showContent ? (
-          <div className="fixed bottom-0 left-0 right-0 z-50 flex w-full items-center justify-center pb-4">
-            <FloatingDock items={NavbarLinks} />
-          </div>
+          <>
+            <ThemePullCord />
+            <div className="fixed bottom-0 left-0 right-0 z-50 flex w-full items-center justify-center pb-4">
+              <FloatingDock items={NavbarLinks} />
+            </div>
+          </>
         ) : null}
       </div>
     </ContentReadyProvider>

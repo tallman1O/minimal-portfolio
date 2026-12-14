@@ -15,8 +15,13 @@ export const FloatingDock = ({
   items,
   desktopClassName,
 }: {
-  items: { title: string; icon: React.ReactNode; href?: string }[];
-    desktopClassName?: string;
+  items: {
+    title: string;
+    icon: React.ReactNode;
+    href?: string;
+    className?: string;
+  }[];
+  desktopClassName?: string;
 }) => {
   return (
     <>
@@ -30,7 +35,12 @@ const FloatingDockDesktop = ({
   items,
   className,
 }: {
-  items: { title: string; icon: React.ReactNode; href?: string }[];
+  items: {
+    title: string;
+    icon: React.ReactNode;
+    href?: string;
+    className?: string;
+  }[];
   className?: string;
 }) => {
   const mouseX = useMotionValue(Infinity);
@@ -55,11 +65,13 @@ function IconContainer({
   title,
   icon,
   href,
+  className,
 }: {
   mouseX: MotionValue;
   title: string;
   icon: React.ReactNode;
   href?: string;
+  className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -134,12 +146,13 @@ function IconContainer({
   );
 
   if (!href) {
-    return <div>{content}</div>;
+    return <div className={className}>{content}</div>;
   }
 
   return (
     <a
       href={href}
+      className={className}
       {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
     >
       {content}
