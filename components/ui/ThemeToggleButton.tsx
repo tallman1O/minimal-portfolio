@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
-import React, { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
+import { useWebHaptics } from "web-haptics/react";
 
 import { cn } from "@/lib/utils";
 
@@ -20,13 +21,8 @@ export const useThemeToggle = ({
   gifUrl?: string;
 } = {}) => {
   const { theme, setTheme, resolvedTheme } = useTheme();
-
-  const [isDark, setIsDark] = useState(false);
-
-  // Sync isDark state with resolved theme after hydration
-  useEffect(() => {
-    setIsDark(resolvedTheme === "dark");
-  }, [resolvedTheme]);
+  const { trigger } = useWebHaptics({ debug: true });
+  const isDark = resolvedTheme === "dark";
 
   const styleId = "theme-transition-styles";
 
@@ -50,18 +46,7 @@ export const useThemeToggle = ({
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setIsDark(!isDark);
-
-    // Play sound effect
-    if (typeof window !== "undefined") {
-      const audio = new Audio("/sounds/handgun.mp3");
-      try {
-        audio.play()
-      } catch (error) {
-        // Silently handle audio playback errors (e.g., user hasn't interacted yet)
-        console.debug("Audio playback failed:", error);
-      }
-    }
+    trigger([{ duration: 25 }], { intensity: 0.7 });
 
     const animation = createAnimation(variant, start, blur, gifUrl);
 
@@ -87,13 +72,10 @@ export const useThemeToggle = ({
     blur,
     gifUrl,
     updateStyles,
-    isDark,
-    setIsDark,
+    trigger,
   ]);
 
   const setCrazyLightTheme = useCallback(() => {
-    setIsDark(false);
-
     const animation = createAnimation(variant, start, blur, gifUrl);
 
     updateStyles(animation.css, animation.name);
@@ -110,11 +92,9 @@ export const useThemeToggle = ({
     }
 
     document.startViewTransition(switchTheme);
-  }, [setTheme, variant, start, blur, gifUrl, updateStyles, setIsDark]);
+  }, [setTheme, variant, start, blur, gifUrl, updateStyles]);
 
   const setCrazyDarkTheme = useCallback(() => {
-    setIsDark(true);
-
     const animation = createAnimation(variant, start, blur, gifUrl);
 
     updateStyles(animation.css, animation.name);
@@ -131,11 +111,10 @@ export const useThemeToggle = ({
     }
 
     document.startViewTransition(switchTheme);
-  }, [setTheme, variant, start, blur, gifUrl, updateStyles, setIsDark]);
+  }, [setTheme, variant, start, blur, gifUrl, updateStyles]);
 
   return {
     isDark,
-    setIsDark,
     toggleTheme,
     setCrazyLightTheme,
     setCrazyDarkTheme,
