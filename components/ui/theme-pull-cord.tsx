@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
+import { useWebHaptics } from "web-haptics/react";
 import PullCord from "@/components/kokonutui/pull-cord";
 
 const subscribe = () => () => {};
@@ -10,6 +11,7 @@ const getServerSnapshot = () => false;
 
 export function ThemePullCord() {
   const { resolvedTheme, setTheme } = useTheme();
+  const { trigger } = useWebHaptics({ debug: true });
   const isClient = useSyncExternalStore(
     subscribe,
     getClientSnapshot,
@@ -24,7 +26,10 @@ export function ThemePullCord() {
     <div className="fixed top-4 right-4 z-50 hidden origin-top-right md:block">
       <PullCord
         checked={resolvedTheme === "light"}
-        onCheckedChange={(on) => setTheme(on ? "light" : "dark")}
+        onCheckedChange={(on) => {
+          trigger([{ duration: 25 }], { intensity: 0.7 });
+          setTheme(on ? "light" : "dark");
+        }}
       />
     </div>
   );
