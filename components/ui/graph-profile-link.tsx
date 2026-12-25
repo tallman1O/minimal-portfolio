@@ -1,8 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { FaGithub } from "react-icons/fa6";
 
-const GITHUB_ICON_URL =
-  "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/github-light.svg";
 const MONKEYTYPE_ICON_URL =
   "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/monkeytype.svg";
 
@@ -21,7 +20,7 @@ export function GraphProfileLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
+      className="focus-ring rounded-md text-foreground transition-opacity hover:opacity-70"
     >
       {children}
     </a>
@@ -31,13 +30,7 @@ export function GraphProfileLink({
 export function GithubProfileLink({ href }: { href: string }) {
   return (
     <GraphProfileLink href={href} label="Open GitHub profile">
-      <Image
-        src={GITHUB_ICON_URL}
-        alt=""
-        width={28}
-        height={28}
-        className="size-7"
-      />
+      <FaGithub className="size-7" aria-hidden />
     </GraphProfileLink>
   );
 }

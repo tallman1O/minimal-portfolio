@@ -60,9 +60,12 @@ function AnimatedBlurTestimonials({
   const [dir, setDir] = useState(1);
   const currentTestimonial = data[count];
 
+  const hasMultiple = data.length > 1;
+
   const [ref, bounds] = useMeasure();
 
   useEffect(() => {
+    if (data.length < 2) return;
     const int = setInterval(() => {
       setCount((count) => (count + 1) % data.length);
       setDir(1);
@@ -78,11 +81,13 @@ function AnimatedBlurTestimonials({
         <div className="mb-2 flex -space-x-2">
           {data.map((i, idx) => (
             <motion.button
+              type="button"
+              className="focus-ring rounded-full"
               onClick={() => setCount(idx)}
               key={idx}
               initial={false}
               animate={{
-                scale: idx === count ? 1.3 : 1,
+                scale: hasMultiple && idx === count ? 1.3 : 1,
                 zIndex: idx === count ? 1 : 0,
               }}
               aria-label={`Select testimonial ${idx + 1}`}
@@ -96,91 +101,101 @@ function AnimatedBlurTestimonials({
           initial={false}
           animate={{ height: bounds.height ? bounds.height : "auto" }}
           className={cn(
-            "bg-d-bg border-d-border border",
+            "border border-border bg-card shadow-card",
             "relative z-10 overflow-hidden rounded-xl",
           )}
         >
           
-          <div ref={ref} className="h-fit p-4">
+          <div ref={ref} className="h-fit p-5">
             <AnimatePresence mode="popLayout" custom={dir} initial={false}>
               <motion.div
                 {...ani}
                 custom={dir}
                 key={count}
-                className="grid gap-2"
+                className="grid gap-4"
                 aria-live="polite"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-d-fg/60 text-lg font-black">
+                    <h3 className="text-lg font-semibold tracking-tight text-foreground">
                       {currentTestimonial.name}
                     </h3>
                     {currentTestimonial.designation ? (
-                      <p className="text-d-fg/50 text-sm">
+                      <p className="text-sm text-muted-foreground">
                         {currentTestimonial.designation}
                       </p>
                     ) : null}
                   </div>
-                    <span className="text-d-fg/60 inline-flex items-center">
-                      <IconBrandLinkedin className="w-10 h-10 text-blue-500" />
-                    </span>
+                  <IconBrandLinkedin
+                    className="size-6 shrink-0 text-[#0a66c2] dark:text-[#5aa2ee]"
+                    role="img"
+                    aria-label="From LinkedIn"
+                  />
                 </div>
 
-                <p className="text-d-fg/60 font-medium">
-                  {React.Children.toArray(currentTestimonial.message)}
-                </p>
+                <div className="space-y-3 text-[15px] leading-relaxed text-muted-foreground">
+                  {typeof currentTestimonial.message === "string"
+                    ? currentTestimonial.message
+                        .split("\n")
+                        .filter(Boolean)
+                        .map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+                    : currentTestimonial.message}
+                </div>
               </motion.div>
             </AnimatePresence>
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-[60%_1fr] px-2">
-          <div className="flex items-center gap-1">
-            {Array.from({ length: data.length }).map((_, i) => (
-              <motion.button
-                key={`progress-${i}`}
-                role="button"
-                onClick={() => setCount(i)}
-                initial={{ width: i === count ? 64 : 18 }}
-                animate={{ width: i === count ? 64 : 18 }}
-                className={cn(
-                  "bg-d-fg/10 h-[6px] cursor-pointer overflow-hidden rounded-xl",
-                )}
+        {/* Nothing to page through with a single testimonial */}
+        {hasMultiple ? (
+          <div className="grid grid-cols-[60%_1fr] px-2">
+            <div className="flex items-center gap-1">
+              {Array.from({ length: data.length }).map((_, i) => (
+                <motion.button
+                  key={`progress-${i}`}
+                  role="button"
+                  onClick={() => setCount(i)}
+                  initial={{ width: i === count ? 64 : 18 }}
+                  animate={{ width: i === count ? 64 : 18 }}
+                  className={cn(
+                    "bg-d-fg/10 h-[6px] cursor-pointer overflow-hidden rounded-xl",
+                  )}
+                >
+                  {count === i && (
+                    <motion.div
+                      className="bg-d-fg/40 float-right h-full rounded-xl"
+                      transition={{ duration: delayDuration }}
+                      initial={{ width: "100%" }}
+                      animate={{ width: ["100%", "0%"] }}
+                    />
+                  )}
+                </motion.button>
+              ))}
+            </div>
+            <div className="text-d-fg/60 flex justify-end gap-2">
+              <button
+                onClick={() => {
+                  setCount((count) => (count - 1 + data.length) % data.length);
+                  setDir(-1);
+                }}
+                className="hover:bg-d-fg/5 flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors active:scale-[0.95]"
+                aria-label="Previous testimonial"
               >
-                {count === i && (
-                  <motion.div
-                    className="bg-d-fg/40 float-right h-full rounded-xl"
-                    transition={{ duration: delayDuration }}
-                    initial={{ width: "100%" }}
-                    animate={{ width: ["100%", "0%"] }}
-                  />
-                )}
-              </motion.button>
-            ))}
+                <TbArrowNarrowLeft size={24} />
+              </button>
+              <button
+                onClick={() => {
+                  setCount((count) => (count + 1) % data.length);
+                  setDir(1);
+                }}
+                className="hover:bg-d-fg/5 flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors active:scale-[0.95]"
+                aria-label="Next testimonial"
+              >
+                <TbArrowNarrowRight size={24} />
+              </button>
+            </div>
           </div>
-          <div className="text-d-fg/60 flex justify-end gap-2">
-            <button
-              onClick={() => {
-                setCount((count) => (count - 1 + data.length) % data.length);
-                setDir(-1);
-              }}
-              className="hover:bg-d-fg/5 flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors active:scale-[0.95]"
-              aria-label="Previous testimonial"
-            >
-              <TbArrowNarrowLeft size={24} />
-            </button>
-            <button
-              onClick={() => {
-                setCount((count) => (count + 1) % data.length);
-                setDir(1);
-              }}
-              className="hover:bg-d-fg/5 flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors active:scale-[0.95]"
-              aria-label="Next testimonial"
-            >
-              <TbArrowNarrowRight size={24} />
-            </button>
-          </div>
-        </div>
+        ) : null}
       </div>
     </MotionConfig>
   );
@@ -194,14 +209,14 @@ interface AProps {
 }
 function Avatar({ src, fallback }: AProps) {
   return (
-    <div className="ring-d-bg relative flex size-9 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-white/10 ring-2 backdrop-blur-xl">
+    <div className="ring-d-bg relative flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-white/10 ring-2 backdrop-blur-xl">
       {src ? (
         //eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
           draggable={false}
-          alt="testimonial image"
-          className="absolute inset-0"
+          alt=""
+          className="absolute inset-0 size-full object-cover"
         />
       ) : (
         fallback

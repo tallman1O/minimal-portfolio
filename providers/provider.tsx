@@ -1,6 +1,7 @@
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import { TooltipProvider } from "@/components/ui/common/tooltip";
 import dynamic from "next/dynamic";
+import { MotionConfig } from "motion/react";
 import React from "react";
 
 const ScrollToTop = dynamic(() =>
@@ -16,10 +17,12 @@ const Provider = ({ children }: { children: React.ReactNode }) => {
       disableTransitionOnChange={false}
     >
       <TooltipProvider>
-        <main className="flex-1">
-          {children}
-          <ScrollToTop />
-        </main>
+        <MotionConfig reducedMotion="user">
+          <main className="flex-1">
+            {children}
+            <ScrollToTop />
+          </main>
+        </MotionConfig>
       </TooltipProvider>
     </ThemeProvider>
   );

@@ -9,7 +9,6 @@ import { GITHUB_URL, LINKEDIN_URL, X_URL } from "@/lib/url";
 const robotoMono = Roboto_Mono({
   variable: "--font-roboto-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? USER.website;

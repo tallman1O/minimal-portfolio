@@ -35,7 +35,7 @@ function AskAi() {
       </PanelHeader>
       <PanelContent>
         <p className="mb-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Ask an AI about me — opens with a prompt to summarize this site and my
+          Ask an AI about me. It opens with a prompt to summarize this site and my
           links.
         </p>
         <ul className="flex flex-wrap gap-4">
@@ -52,7 +52,7 @@ function AskAi() {
                         rel="noopener noreferrer"
                         aria-label={`Ask ${provider.name} about me`}
                         className={cn(
-                          "inline-flex size-11 items-center justify-center overflow-hidden rounded-xl transition-opacity hover:opacity-80",
+                          "inline-flex size-11 items-center justify-center focus-ring rounded-[10px] transition-transform duration-300 ease-out-soft hover:-translate-y-0.5 active:scale-95",
                         )}
                       >
                         <Icon className="size-11" />

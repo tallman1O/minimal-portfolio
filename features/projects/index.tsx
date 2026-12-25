@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { ArrowUpRight, Github, Globe, ExternalLink, GithubIcon } from "lucide-react";
+import { ArrowUpRight, Github, Globe, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/common/button";
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "@/components/ui/panel";
 import { cn } from "@/lib/utils";
 import { USER } from "@/data/user";
+import { GITHUB_URL } from "@/lib/url";
 import { ProjectsInterface } from "@/types/user";
 
 function DescriptionWithUnderline({
@@ -24,7 +25,7 @@ function DescriptionWithUnderline({
   return (
     <p className="text-sm leading-relaxed text-muted-foreground">
       {before}
-      <span className="underline decoration-foreground/40 underline-offset-2">
+      <span className="text-foreground underline decoration-foreground/30 underline-offset-4">
         {underline}
       </span>
       {after}
@@ -36,16 +37,19 @@ function ProjectCard({ project }: { project: ProjectsInterface }) {
   return (
     <article
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm",
+        "group/card flex flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-card transition-colors duration-300 hover:border-foreground/20",
       )}
     >
       {/* Preview — neutral frame for screenshots */}
-      <div className="relative aspect-16/10 bg-muted">
+      <div className="relative aspect-16/10 overflow-hidden bg-muted">
         <Image
           src={project.src}
           alt={`${project.project_name} preview`}
           fill
-          className="object-cover object-top"
+          className={cn(
+            "object-cover",
+            project.imageAlign === "left" ? "object-left-top" : "object-top",
+          )}
           sizes="(max-width: 768px) 100vw, 50vw"
           unoptimized
         />
@@ -55,7 +59,7 @@ function ProjectCard({ project }: { project: ProjectsInterface }) {
               href={project.live_link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-3 py-1.5 text-xs font-medium text-background shadow-sm transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1.5 focus-ring rounded-full bg-black/75 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-md transition-colors hover:bg-black"
             >
               <Globe className="size-3.5 shrink-0" aria-hidden />
               Website
@@ -66,19 +70,13 @@ function ProjectCard({ project }: { project: ProjectsInterface }) {
               href={project.github_link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-3 py-1.5 text-xs font-medium text-background shadow-sm transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1.5 focus-ring rounded-full bg-black/75 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-md transition-colors hover:bg-black"
             >
               <Github className="size-3.5 shrink-0" aria-hidden />
               Source
             </a>
           ) : null}
         </div>
-        {project.imageAccentLine ? (
-          <div
-            className="absolute bottom-0 left-0 right-0 h-px bg-red-500"
-            aria-hidden
-          />
-        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col gap-3 border-t border-border bg-card p-5">
@@ -91,25 +89,25 @@ function ProjectCard({ project }: { project: ProjectsInterface }) {
               href={project.live_link ?? project.github_link}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+              className="group/open focus-ring -m-1 shrink-0 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
               aria-label={`Open ${project.project_name}`}
             >
-              <ArrowUpRight className="size-5" />
+              <ArrowUpRight className="size-5 transition-transform duration-300 ease-out-soft group-hover/open:translate-x-0.5 group-hover/open:-translate-y-0.5" />
             </a>
           ) : null}
         </div>
-        <p className="text-xs text-muted-foreground">{project.date_range}</p>
+        <p className="-mt-2 text-xs tabular-nums text-muted-foreground">{project.date_range}</p>
         <DescriptionWithUnderline
           text={project.description}
           underline={project.descriptionUnderline}
         />
-        <ul className="flex flex-wrap gap-2 pt-1">
+        <ul className="mt-auto flex flex-wrap gap-1.5 pt-2">
           {project.tech_stack.map((tag) => (
             <li key={tag}>
               <span
                 className={cn(
-                  "inline-block rounded-full border-2 border-dashed border-edge bg-muted/30 px-2.5 py-1",
-                  "text-xs font-medium text-foreground",
+                  "inline-block rounded-full border border-dashed border-border bg-muted/40 px-2.5 py-0.5",
+                  "text-xs text-foreground/80",
                 )}
               >
                 {tag}
@@ -136,23 +134,16 @@ function Projects() {
             ))}
           </div>
           <div className="mt-2 flex justify-center px-4 pt-4">
-            <Link
-              href="https://github.com/tallman1O"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button
-                variant="outline"
-                size="sm"
-                className="group overflow-hidden border-edge bg-background/70 transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-muted/60 hover:shadow-[0_0_30px_-16px_rgba(255,255,255,0.45)] active:translate-y-0 active:scale-[0.99]"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <span>Checkout more on</span>
-                  <GithubIcon className="size-4 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110" />
-                  <ExternalLink className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
-              </Button>
-            </Link>
+            <Button asChild variant="outline" size="sm" className="group">
+              <Link href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                <Github className="size-4" aria-hidden />
+                More on GitHub
+                <ExternalLink
+                  className="size-3.5 text-muted-foreground transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden
+                />
+              </Link>
+            </Button>
           </div>
         </>
       </PanelContent>
