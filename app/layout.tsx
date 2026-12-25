@@ -4,6 +4,7 @@ import "./globals.css";
 import Provider from "@/providers/provider";
 import { Analytics } from "@vercel/analytics/next";
 import { USER } from "@/data/user";
+import { SNOW_INIT_SCRIPT } from "@/lib/snow-script";
 import { GITHUB_URL, LINKEDIN_URL, X_URL } from "@/lib/url";
 
 const robotoMono = Roboto_Mono({
@@ -137,6 +138,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SNOW_INIT_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

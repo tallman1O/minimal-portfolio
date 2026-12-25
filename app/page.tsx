@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { AppleHelloEnglishEffect } from "@/components/ui/apple-hello-effect";
 import { FloatingDock } from "@/components/ui/common/floating-dock";
 import { ThemePullCord } from "@/components/ui/theme-pull-cord";
+import { Snowfall } from "@/features/snow";
 import { NavbarLinks } from "@/lib/data";
 import { ContentReadyProvider } from "@/providers/content-ready";
 import Home from "./(app)/(root)/page";
@@ -64,6 +65,7 @@ const Page = () => {
 
         {showContent ? (
           <>
+            <Snowfall />
             <ThemePullCord />
             <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex items-center justify-center pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
               <FloatingDock items={NavbarLinks} desktopClassName="pointer-events-auto" />

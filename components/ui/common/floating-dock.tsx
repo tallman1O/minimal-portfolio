@@ -1,4 +1,5 @@
 "use client"
+import { SnowLedge } from "@/features/snow/snow-ledge";
 import { cn } from "@/lib/utils";
 import {
   AnimatePresence,
@@ -49,10 +50,11 @@ const FloatingDockDesktop = ({
       onMouseMove={(e) => mouseX.set(e.pageX)}
       onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
-        "mx-auto flex h-12 items-end gap-2 rounded-2xl border border-border bg-background/80 px-2 pb-[3px] shadow-float backdrop-blur-xl backdrop-saturate-150 md:h-16 md:gap-3 md:px-3 md:pb-[11px]",
+        "relative mx-auto flex h-12 items-end gap-1.5 rounded-2xl border border-border bg-background/80 px-2 pb-[3px] shadow-float backdrop-blur-xl backdrop-saturate-150 md:h-16 md:gap-3 md:px-3 md:pb-[11px]",
         className,
       )}
     >
+      <SnowLedge depth={11} radius={16} />
       {items.map((item) => (
         <IconContainer mouseX={mouseX} key={item.title} {...item} />
       ))}
@@ -122,7 +124,7 @@ function IconContainer({
       style={{ width, height }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative flex aspect-square items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors duration-200 hover:text-foreground"
+      className="relative z-20 flex aspect-square items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors duration-200 hover:text-foreground"
     >
       <AnimatePresence>
         {hovered && (

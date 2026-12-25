@@ -1,5 +1,6 @@
 import Image from "next/image"
 
+import { SnowLedge } from "@/features/snow"
 import { USER } from "@/data/user"
 
 export function ProfileHeader() {
@@ -8,6 +9,7 @@ export function ProfileHeader() {
             {/* Left column — avatar */}
             <div className="border-r border-edge shrink-0 flex items-end p-1">
                 <div className="relative size-30 sm:size-36 p-2">
+                    <SnowLedge depth={13} radius={72} />
                     <Image
                         src={USER.avatar}
                         alt="Profile Picture"

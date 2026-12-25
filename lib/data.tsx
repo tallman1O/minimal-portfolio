@@ -1,5 +1,6 @@
 // import { ResumeButton } from "@/components/ui/resume-button";
 import { ThemeToggleButton } from "@/components/ui/ThemeToggleButton";
+import { SnowToggle } from "@/features/snow";
 import {
   IconBrandGithub,
   IconBrandLinkedin,
@@ -41,6 +42,10 @@ export const NavbarLinks = [
     //title: "CV",
     //icon: <ResumeButton />,
   //},
+  {
+    title: "Snow",
+    icon: <SnowToggle />,
+  },
   {
     title: "Change Theme",
     icon: <ThemeToggleButton />,
