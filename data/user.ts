@@ -135,33 +135,6 @@ export const USER = {
       ],
       "live_link": "https://prepmate-ai.vercel.app",
       "github_link": "https://github.com/tallman1O/prepmate",
-    },
-    {
-      "id": "d2c",
-      "src": `${ASSETS_URL}/images/projects/d2c.png`,
-      imageAlign: "left",
-      "project_name": "D2C – Design to Code",
-      "date_range": "Jun 2025 – Present",
-      "description": "D2C is a full-stack AI-powered platform that converts wireframe images into production-ready React code. Users upload a design mockup, choose from multiple AI models (Gemini 2.0 Flash, Llama 4 Maverick, or Deepseek R1), and optionally provide a custom prompt to guide code generation. The resulting code is instantly previewed in an in-browser sandbox, editable in a live code editor, and persisted to a PostgreSQL database — all behind Firebase authentication.",
-      "descriptionUnderline": "D2C",
-      "tech_stack": [
-        "Next.js 15",
-        "React 18",
-        "TypeScript",
-        "Tailwind CSS",
-        "Firebase Auth",
-        "OpenAI API",
-        "Neon (PostgreSQL)",
-        "Drizzle ORM",
-        "Zustand",
-        "Radix UI",
-        "CodeSandbox Sandpack",
-        "Lucide React",
-        "Sonner",
-        "Axios"
-      ],
-      live_link: "https://design2code-ai.vercel.app/",
-      "github_link": "https://github.com/tallman1O/D2C",
     }
   ],
   testimonials: [
