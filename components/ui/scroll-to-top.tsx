@@ -38,7 +38,7 @@ export function ScrollToTop({
       aria-hidden={!visible}
       data-scroll-direction={scrollDirection}
       className={cn(
-        "[--bottom:1.25rem] lg:[--bottom:2rem]",
+        "[--bottom:5.25rem] sm:[--bottom:1.25rem] lg:[--bottom:2rem]",
         "fixed right-4 bottom-[calc(var(--bottom,1rem)+env(safe-area-inset-bottom,0px))] z-50 lg:right-8",
         "rounded-full border border-border bg-background/80 text-muted-foreground shadow-float backdrop-blur-xl hover:bg-secondary hover:text-foreground",
         "transition-[background-color,color,opacity,scale] duration-300 data-[scroll-direction=down]:opacity-30 data-[scroll-direction=up]:opacity-100 data-[visible=false]:pointer-events-none data-[visible=false]:opacity-0!",

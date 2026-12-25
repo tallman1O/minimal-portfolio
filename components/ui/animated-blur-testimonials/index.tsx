@@ -1,5 +1,6 @@
 "use client";
 
+import { SnowLedge } from "@/features/snow";
 import { cn } from "@/lib/utils";
 import { IconBrandLinkedin } from "@tabler/icons-react";
 import {
@@ -97,54 +98,57 @@ function AnimatedBlurTestimonials({
           ))}
         </div>
 
-        <motion.div
-          initial={false}
-          animate={{ height: bounds.height ? bounds.height : "auto" }}
-          className={cn(
-            "border border-border bg-card shadow-card",
-            "relative z-10 overflow-hidden rounded-xl",
-          )}
-        >
-          
-          <div ref={ref} className="h-fit p-5">
-            <AnimatePresence mode="popLayout" custom={dir} initial={false}>
-              <motion.div
-                {...ani}
-                custom={dir}
-                key={count}
-                className="grid gap-4"
-                aria-live="polite"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-lg font-semibold tracking-tight text-foreground">
-                      {currentTestimonial.name}
-                    </h3>
-                    {currentTestimonial.designation ? (
-                      <p className="text-sm text-muted-foreground">
-                        {currentTestimonial.designation}
-                      </p>
-                    ) : null}
+        <div className="relative">
+          <SnowLedge depth={16} radius={14} />
+          <motion.div
+            initial={false}
+            animate={{ height: bounds.height ? bounds.height : "auto" }}
+            className={cn(
+              "border border-border bg-card shadow-card",
+              "relative z-10 overflow-hidden rounded-xl",
+            )}
+          >
+            
+            <div ref={ref} className="h-fit p-5">
+              <AnimatePresence mode="popLayout" custom={dir} initial={false}>
+                <motion.div
+                  {...ani}
+                  custom={dir}
+                  key={count}
+                  className="grid gap-4"
+                  aria-live="polite"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                        {currentTestimonial.name}
+                      </h3>
+                      {currentTestimonial.designation ? (
+                        <p className="text-sm text-muted-foreground">
+                          {currentTestimonial.designation}
+                        </p>
+                      ) : null}
+                    </div>
+                    <IconBrandLinkedin
+                      className="size-6 shrink-0 text-[#0a66c2] dark:text-[#5aa2ee]"
+                      role="img"
+                      aria-label="From LinkedIn"
+                    />
                   </div>
-                  <IconBrandLinkedin
-                    className="size-6 shrink-0 text-[#0a66c2] dark:text-[#5aa2ee]"
-                    role="img"
-                    aria-label="From LinkedIn"
-                  />
-                </div>
 
-                <div className="space-y-3 text-[15px] leading-relaxed text-muted-foreground">
-                  {typeof currentTestimonial.message === "string"
-                    ? currentTestimonial.message
-                        .split("\n")
-                        .filter(Boolean)
-                        .map((paragraph) => <p key={paragraph}>{paragraph}</p>)
-                    : currentTestimonial.message}
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </motion.div>
+                  <div className="space-y-3 text-[15px] leading-relaxed text-muted-foreground">
+                    {typeof currentTestimonial.message === "string"
+                      ? currentTestimonial.message
+                          .split("\n")
+                          .filter(Boolean)
+                          .map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+                      : currentTestimonial.message}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        </div>
 
         {/* Nothing to page through with a single testimonial */}
         {hasMultiple ? (

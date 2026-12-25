@@ -3,6 +3,7 @@ import { ArrowUpRight, Github, Globe, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/common/button";
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "@/components/ui/panel";
+import { SnowLedge } from "@/features/snow";
 import { cn } from "@/lib/utils";
 import { USER } from "@/data/user";
 import { GITHUB_URL } from "@/lib/url";
@@ -37,7 +38,7 @@ function ProjectCard({ project }: { project: ProjectsInterface }) {
   return (
     <article
       className={cn(
-        "group/card flex flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-card transition-colors duration-300 hover:border-foreground/20",
+        "flex w-full flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-card transition-colors duration-300 hover:border-foreground/20",
       )}
     >
       {/* Preview — neutral frame for screenshots */}
@@ -130,7 +131,11 @@ function Projects() {
         <>
           <div className="grid gap-6 px-4 md:grid-cols-2">
             {USER.projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              // The card clips its contents, so its snow sits on this wrapper
+              <div key={project.id} className="relative flex">
+                <SnowLedge depth={16} radius={14} />
+                <ProjectCard project={project} />
+              </div>
             ))}
           </div>
           <div className="mt-2 flex justify-center px-4 pt-4">
