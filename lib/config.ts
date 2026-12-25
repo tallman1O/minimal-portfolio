@@ -27,3 +27,7 @@ export const TECH_STACK_MAP: Record<string, string> = {
     Jira: `${ASSETS_URL}/icons/tech-stack/jira.svg`,
     Claude: `${ASSETS_URL}/icons/tech-stack/claude.svg`
   };
+
+
+/** Logos drawn in plain white: they need inverting to show on a light background. */
+export const WHITE_LOGOS = new Set(["Motion", "Vercel", "Jira"]);

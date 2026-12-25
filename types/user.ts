@@ -32,11 +32,12 @@ export type ProjectsInterface = {
   description: string;
   /** Substring in description to render underlined (e.g. product name) */
   descriptionUnderline?: string;
+  /** Which side of the screenshot to keep when it is wider than the card. Defaults to center. */
+  imageAlign?: "left" | "center";
   tech_stack: string[];
   live_link?: string;
   github_link?: string;
   /** Thin accent line under the preview (matches reference) */
-  imageAccentLine?: boolean;
 };
 export type User = {
   firstName: string;

@@ -7,9 +7,11 @@ import { Panel, PanelContent, PanelHeader, PanelTitle } from "@/components/ui/pa
 import { cn } from "@/lib/utils";
 import DownChevron from "@/components/icons/down-chevron";
 import { WebHaptics } from "web-haptics";
-import { TECH_STACK_MAP } from "@/lib/config";
+import { TECH_STACK_MAP, WHITE_LOGOS } from "@/lib/config";
 import { USER } from "@/data/user";
 import { ASSETS_URL } from "@/lib/url";
+
+const EASE_OUT_SOFT = [0.22, 1, 0.36, 1] as const;
 
 export function formatDateRange(start: string, end: string) {
   return `${start} – ${end}`;
@@ -22,9 +24,9 @@ function formatLocationLine(location: string, mode: "on-site" | "remote") {
 
 function WorkingBadge() {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-950/80 px-2 py-0.5 text-xs font-medium text-white dark:bg-emerald-950/90">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:border-emerald-400/20 dark:text-emerald-300">
       <span
-        className="size-1.5 shrink-0 rounded-full animate-pulse bg-emerald-400"
+        className="size-1.5 shrink-0 animate-pulse rounded-full bg-emerald-500 dark:bg-emerald-400"
         aria-hidden
       />
       Working
@@ -42,7 +44,7 @@ function WorkExperience() {
       <PanelHeader>
         <PanelTitle>Experience.</PanelTitle>
       </PanelHeader>
-      <PanelContent className="px-0 pb-6 pt-0">
+      <PanelContent className="p-0">
         <ul className="divide-y divide-edge">
           {orderedJobs.map((job) => {
             const isOpen = openId === job.id;
@@ -56,11 +58,12 @@ function WorkExperience() {
                     ], { intensity: 0.7 })  
                     setOpenId((current) => (current === job.id ? "" : job.id))
                   }}
-                  className="w-full text-left"
+                  aria-expanded={isOpen}
+                  className="group focus-ring w-full cursor-pointer rounded-md text-left focus-visible:ring-offset-8"
                 >
                   <div className="flex flex-col gap-3">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
-                      <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+                      <div className="flex flex-wrap items-center gap-2.5">
                         <div
                           className={cn(
                             "relative flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted ring-1 ring-border",
@@ -80,11 +83,11 @@ function WorkExperience() {
                         {job.isCurrent ? <WorkingBadge /> : null}
                         <motion.span
                           animate={{ rotate: isOpen ? 180 : 0 }}
-                          transition={{ duration: 0.22, ease: "easeOut" }}
+                          transition={{ duration: 0.3, ease: EASE_OUT_SOFT }}
                           className="inline-flex items-center"
                           aria-hidden
                         >
-                          <DownChevron className="size-5 text-muted-foreground" />
+                          <DownChevron className="size-5 text-muted-foreground transition-colors group-hover:text-foreground" />
                         </motion.span>
                       </div>
                       <p className="shrink-0 text-sm text-muted-foreground sm:text-right">
@@ -98,16 +101,16 @@ function WorkExperience() {
                           key={`${job.id}-${position.title}-${position.start_date}`}
                           className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
                         >
-                          <p className="min-w-0 text-sm text-muted-foreground">
+                          <p className="min-w-0 text-sm text-foreground/85">
                             {position.title}
                             {position.role_type ? (
-                              <span className="text-muted-foreground/70">
+                              <span className="text-muted-foreground">
                                 {" "}
                                 · {position.role_type}
                               </span>
                             ) : null}
                           </p>
-                          <p className="shrink-0 text-sm text-muted-foreground sm:text-right">
+                          <p className="shrink-0 text-sm tabular-nums text-muted-foreground sm:text-right">
                             {formatDateRange(position.start_date, position.end_date)}
                           </p>
                         </li>
@@ -123,7 +126,7 @@ function WorkExperience() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      transition={{ duration: 0.35, ease: EASE_OUT_SOFT }}
                       className="overflow-hidden"
                     >
                       <div className="mt-5 border-t border-edge pt-6">
@@ -134,7 +137,7 @@ function WorkExperience() {
                           {(job.tech_stack ?? []).map((tech) => (
                             <span
                               key={`${job.id}-${tech}`}
-                              className="inline-flex size-11 items-center justify-center rounded-xl border-2 border-dashed border-edge bg-muted/30 p-2"
+                              className="inline-flex size-11 items-center justify-center rounded-lg border border-dashed border-border bg-muted/40 p-2"
                               title={tech}
                             >
                               {TECH_STACK_MAP[tech] ? (
@@ -143,7 +146,10 @@ function WorkExperience() {
                                   alt={`${tech} logo`}
                                   width={24}
                                   height={24}
-                                  className="size-6 object-contain"
+                                  className={cn(
+                                    "size-6 object-contain",
+                                    WHITE_LOGOS.has(tech) && "invert dark:invert-0",
+                                  )}
                                 />
                               ) : (
                                 <span className="text-[10px] font-medium text-muted-foreground">
@@ -155,11 +161,11 @@ function WorkExperience() {
                         </div>
 
                         <h4 className="mt-8 text-sm font-semibold text-foreground">
-                          Battles Won 
+                          Battles Won
                         </h4>
-                        <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-foreground">
+                        <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-foreground marker:text-muted-foreground/50">
                           {job.achievements.map((item) => (
-                            <li key={item} className="text-sm leading-7">
+                            <li key={item} className="text-sm leading-relaxed">
                               {item}
                             </li>
                           ))}

@@ -2,9 +2,10 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import type React from "react"
-import { useInView } from "motion/react"
+import { useInView, useReducedMotion } from "motion/react"
 import { annotate } from "rough-notation"
 import { type RoughAnnotation } from "rough-notation/lib/model"
+import { cn } from "@/lib/utils"
 import { useContentReady } from "@/providers/content-ready"
 
 // Matches content fade-in after Apple Hello splash (app/page.tsx)
@@ -44,13 +45,11 @@ export function Highlighter({
 }: HighlighterProps) {
   const elementRef = useRef<HTMLSpanElement>(null)
   const contentReady = useContentReady()
+  const reduceMotion = useReducedMotion()
   const [splashDone, setSplashDone] = useState(false)
 
   useEffect(() => {
-    if (!contentReady) {
-      setSplashDone(false)
-      return
-    }
+    if (!contentReady) return
     const id = window.setTimeout(() => setSplashDone(true), CONTENT_FADE_MS)
     return () => window.clearTimeout(id)
   }, [contentReady])
@@ -61,7 +60,7 @@ export function Highlighter({
   })
 
   // Wait for splash + fade; if isView, also wait for inView
-  const shouldShow = splashDone && (!isView || isInView)
+  const shouldShow = contentReady && splashDone && (!isView || isInView)
 
   useLayoutEffect(() => {
     const element = elementRef.current
@@ -72,6 +71,7 @@ export function Highlighter({
         type: action,
         color,
         strokeWidth,
+        animate: !reduceMotion,
         animationDuration,
         iterations,
         padding,
@@ -96,10 +96,18 @@ export function Highlighter({
     iterations,
     padding,
     multiline,
+    reduceMotion,
   ])
 
   return (
-    <span ref={elementRef} className="relative inline-block bg-transparent">
+    <span
+      ref={elementRef}
+      className={cn(
+        "text-foreground",
+        // A box must stay in one piece; everything else wraps with the text
+        action === "box" && "whitespace-nowrap"
+      )}
+    >
       {children}
     </span>
   )

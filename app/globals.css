@@ -7,7 +7,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-mono: var(--font-roboto-mono);
-  --font-google-sans: var(--font-google-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -46,9 +45,19 @@
   --color-d-fg: var(--d-fg);
   --color-d-muted: var(--d-muted);
   --color-d-bg: var(--d-bg);
+  --color-edge: var(--edge);
+  --shadow-card: var(--card-shadow);
+  --shadow-float: var(--float-shadow);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
+  color-scheme: light;
+  /* Hand-drawn annotation colors that need a different value per theme */
+  --mark-box: oklch(0.72 0.14 5);
+  --mark-ink: var(--foreground);
+  --card-shadow: 0 1px 2px oklch(0 0 0 / 5%), 0 4px 12px -4px oklch(0 0 0 / 6%);
+  --float-shadow: 0 1px 2px oklch(0 0 0 / 6%), 0 12px 32px -8px oklch(0 0 0 / 16%);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -86,8 +95,7 @@
   --d-fg: hsl(0 0% 0%);
   --d-border: hsl(0 0% 90%);
   --d-sheet: hsl(0 0% 98%);
-  --edge: color-mix(in oklab, var(--border) 64%, var(--background));
-  --color-edge: var(--edge);
+  --edge: color-mix(in oklab, var(--border) 85%, var(--background));
   /* Slightly above the old ~56% edge tint: a hair more visible, still quiet */
   --separator-pattern: color-mix(
     in oklab,
@@ -97,6 +105,11 @@
 }
 
 .dark {
+  color-scheme: dark;
+  --mark-box: #ffd1dc;
+  /* On dark, depth comes from a lit top edge rather than a shadow */
+  --card-shadow: inset 0 1px 0 oklch(1 0 0 / 4%);
+  --float-shadow: inset 0 1px 0 oklch(1 0 0 / 6%), 0 12px 32px -8px oklch(0 0 0 / 70%);
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -142,14 +155,30 @@
 }
 
 @utility screen-line-before {
-  @apply relative before:absolute before:top-0 before:-left-[100vw] before:-z-1 before:h-px before:w-[200vw] before:bg-border;
+  @apply relative before:absolute before:top-0 before:-left-[100vw] before:-z-1 before:h-px before:w-[200vw] before:bg-edge;
 }
 
 @utility screen-line-after {
-  @apply relative after:absolute after:bottom-0 after:-left-[100vw] after:-z-1 after:h-px after:w-[200vw] after:bg-border;
+  @apply relative after:absolute after:bottom-0 after:-left-[100vw] after:-z-1 after:h-px after:w-[200vw] after:bg-edge;
+}
+
+@utility focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
 }
 
 @layer base {
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
   * {
     @apply border-border outline-ring/50;
   }
@@ -168,5 +197,21 @@
   }
   body::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Contribution calendars: quieter labels so the cells carry the color */
+.activity-graph {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -50,33 +50,19 @@ function TooltipContent({
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
           className={cn(
-            // Glassmorphism + theme-aware colors
             "z-50 w-fit max-w-xs origin-(--transform-origin)",
-            "bg-background/70 text-foreground",
-            "border border-border/60 shadow-lg shadow-black/10",
-            "backdrop-blur-md backdrop-saturate-150",
-            // Shape & spacing
-            "rounded-2xl px-4 py-2 text-sm",
+            "rounded-md border border-border bg-popover px-2 py-1 text-xs text-popover-foreground shadow-float",
             // Animations
             "will-change-transform data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
             "data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95",
             "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
             "data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95",
             "data-instant:duration-0",
-            "selection:bg-background selection:text-foreground",
             className
           )}
           {...props}
         >
           {children}
-          <TooltipPrimitive.Arrow
-            className={cn(
-              "bg-background/80 fill-background/80 border border-border/60",
-              "data-[side=bottom]:top-1 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5",
-              "size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-xs",
-              "data-[side=bottom]:rounded-br-sm data-[side=top]:rounded-tl-sm"
-            )}
-          />
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>

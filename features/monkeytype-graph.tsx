@@ -23,8 +23,8 @@ const ActivityCalendar = dynamic(
 );
 
 const MONKEYTYPE_THEME = {
-  light: ["#ebedf0", "#fff4c2", "#f0d56c", "#e2b714", "#9a7a0c"],
-  dark: ["#161b22", "#3d3414", "#7a6814", "#c9a227", "#e2b714"],
+  light: ["#efefef", "#fff4c2", "#f0d56c", "#e2b714", "#9a7a0c"],
+  dark: ["#1f1f1f", "#3d3414", "#7a6814", "#c9a227", "#e2b714"],
 };
 
 class MonkeytypeErrorBoundary extends Component<
@@ -55,19 +55,20 @@ function PersonalBestCard({
   return (
     <li
       className={cn(
-        "flex min-w-0 flex-col gap-1 rounded-xl border bg-muted/20 px-4 py-3",
-        isHighest ? "border-[#e2b714]" : "border-edge",
+        "flex min-w-0 flex-col gap-1 rounded-lg border bg-muted/40 px-4 py-3",
+        isHighest ? "border-[#e2b714]/70 bg-[#e2b714]/5" : "border-edge",
       )}
     >
-      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <p className="text-xs font-medium text-muted-foreground">
         {best.label}
       </p>
-      <p className="text-2xl font-semibold tracking-tight text-foreground">
+      <p className="text-2xl font-semibold tracking-tight tabular-nums text-foreground">
         {best.wpm}
         <span className="ml-1 text-sm font-medium text-muted-foreground">WPM</span>
       </p>
-      <p className="text-xs text-muted-foreground">
-        {best.accuracy}% acc · {best.consistency}% cons
+      <p className="flex flex-wrap gap-x-3 text-xs tabular-nums text-muted-foreground">
+        <span>{best.accuracy}% acc</span>
+        <span>{best.consistency}% cons</span>
       </p>
     </li>
   );
@@ -148,6 +149,8 @@ function MonkeytypeGraphInner() {
           ) : null}
           {activity.length > 0 ? (
             <ActivityCalendar
+              className="activity-graph"
+              fontSize={13}
               data={activity}
               colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
               theme={MONKEYTYPE_THEME}

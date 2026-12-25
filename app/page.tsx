@@ -37,7 +37,7 @@ const Page = () => {
             y: showContent ? 0 : 12,
           }}
           transition={{ duration: 0.45, ease: "easeOut" }}
-          aria-hidden={!showContent}
+          inert={!showContent}
           style={{ pointerEvents: showContent ? "auto" : "none" }}
         >
           <div className="mx-auto md:max-w-3xl *:[[id]]:scroll-mt-22">
@@ -65,8 +65,8 @@ const Page = () => {
         {showContent ? (
           <>
             <ThemePullCord />
-            <div className="fixed bottom-0 left-0 right-0 z-50 flex w-full items-center justify-center pb-4">
-              <FloatingDock items={NavbarLinks} />
+            <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex items-center justify-center pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
+              <FloatingDock items={NavbarLinks} desktopClassName="pointer-events-auto" />
             </div>
           </>
         ) : null}

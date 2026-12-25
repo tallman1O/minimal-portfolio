@@ -28,7 +28,7 @@ export const USER = {
           title: "Associate Software Engineer (UI Engineer)",
           role_type: "Full-time",
           start_date: "June 2026",
-          end_date: "♾️",
+          end_date: "∞",
           isCurrent: true,
         },
         {
@@ -71,6 +71,7 @@ export const USER = {
     {
       id: "readme-author",
       src: `${ASSETS_URL}/images/projects/readme.png`,
+      imageAlign: "left",
       project_name: "README Author",
       date_range: "March 2026 – Present",
       description:
@@ -88,7 +89,6 @@ export const USER = {
       ],
       live_link: "https://www.npmjs.com/package/readme-author",
       github_link: "https://github.com/tallman1O/readme-author",
-      imageAccentLine: true,
     },
     {
       "id": "the-hood",
@@ -110,7 +110,6 @@ export const USER = {
       ],
       "live_link": "https://thehood-base.vercel.app",
       "github_link": "https://github.com/tallman1O/The-Hood",
-      "imageAccentLine": true
     },
     {
       "id": "prepmate",
@@ -136,11 +135,11 @@ export const USER = {
       ],
       "live_link": "https://prepmate-ai.vercel.app",
       "github_link": "https://github.com/tallman1O/prepmate",
-      "imageAccentLine": true
     },
     {
       "id": "d2c",
       "src": `${ASSETS_URL}/images/projects/d2c.png`,
+      imageAlign: "left",
       "project_name": "D2C – Design to Code",
       "date_range": "Jun 2025 – Present",
       "description": "D2C is a full-stack AI-powered platform that converts wireframe images into production-ready React code. Users upload a design mockup, choose from multiple AI models (Gemini 2.0 Flash, Llama 4 Maverick, or Deepseek R1), and optionally provide a custom prompt to guide code generation. The resulting code is instantly previewed in an in-browser sandbox, editable in a live code editor, and persisted to a PostgreSQL database — all behind Firebase authentication.",
@@ -163,7 +162,6 @@ export const USER = {
       ],
       live_link: "https://design2code-ai.vercel.app/",
       "github_link": "https://github.com/tallman1O/D2C",
-      "imageAccentLine": true
     }
   ],
   testimonials: [

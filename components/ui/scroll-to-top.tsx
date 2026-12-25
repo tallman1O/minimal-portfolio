@@ -27,18 +27,21 @@ export function ScrollToTop({
   });
 
   const handleOnClick = () => {
-    trigger([{ duration: 1000 }], { intensity: 1 });
+    trigger([{ duration: 25 }], { intensity: 0.7 });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <Button
       data-visible={visible}
+      tabIndex={visible ? undefined : -1}
+      aria-hidden={!visible}
       data-scroll-direction={scrollDirection}
       className={cn(
-        "[--bottom:1rem] lg:[--bottom:2rem]",
+        "[--bottom:1.25rem] lg:[--bottom:2rem]",
         "fixed right-4 bottom-[calc(var(--bottom,1rem)+env(safe-area-inset-bottom,0px))] z-50 lg:right-8",
-        "transition-[background-color,opacity] duration-300 data-[scroll-direction=down]:opacity-30 data-[scroll-direction=up]:opacity-100 data-[visible=false]:opacity-0",
+        "rounded-full border border-border bg-background/80 text-muted-foreground shadow-float backdrop-blur-xl hover:bg-secondary hover:text-foreground",
+        "transition-[background-color,color,opacity,scale] duration-300 data-[scroll-direction=down]:opacity-30 data-[scroll-direction=up]:opacity-100 data-[visible=false]:pointer-events-none data-[visible=false]:opacity-0!",
         "data-[scroll-direction=down]:hover:opacity-100",
         className,
       )}

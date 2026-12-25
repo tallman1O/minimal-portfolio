@@ -49,7 +49,7 @@ const FloatingDockDesktop = ({
       onMouseMove={(e) => mouseX.set(e.pageX)}
       onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
-        "mx-auto flex h-12 items-end gap-2 rounded-2xl bg-gray-50 px-2 pb-2 md:h-16 md:gap-4 md:px-4 md:pb-3 dark:bg-neutral-900",
+        "mx-auto flex h-12 items-end gap-2 rounded-2xl border border-border bg-background/80 px-2 pb-[3px] shadow-float backdrop-blur-xl backdrop-saturate-150 md:h-16 md:gap-3 md:px-3 md:pb-[11px]",
         className,
       )}
     >
@@ -122,7 +122,7 @@ function IconContainer({
       style={{ width, height }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative flex aspect-square items-center justify-center rounded-full bg-gray-200 dark:bg-neutral-800"
+      className="relative flex aspect-square items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors duration-200 hover:text-foreground"
     >
       <AnimatePresence>
         {hovered && (
@@ -130,7 +130,7 @@ function IconContainer({
             initial={{ opacity: 0, y: 10, x: "-50%" }}
             animate={{ opacity: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, y: 2, x: "-50%" }}
-            className="absolute -top-8 left-1/2 w-fit rounded-md border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs whitespace-pre text-neutral-700 dark:border-neutral-900 dark:bg-neutral-800 dark:text-white"
+            className="pointer-events-none absolute -top-9 left-1/2 w-fit rounded-md border border-border bg-popover px-2 py-1 text-xs whitespace-pre text-popover-foreground shadow-float"
           >
             {title}
           </motion.div>
@@ -138,7 +138,7 @@ function IconContainer({
       </AnimatePresence>
       <motion.div
         style={{ width: widthIcon, height: heightIcon }}
-        className="flex items-center justify-center h-full w-full text-neutral-500 dark:text-neutral-300"
+        className="flex items-center justify-center h-full w-full"
       >
         {icon}
       </motion.div>
@@ -152,7 +152,8 @@ function IconContainer({
   return (
     <a
       href={href}
-      className={className}
+      aria-label={title}
+      className={cn("focus-ring rounded-full", className)}
       {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
     >
       {content}
